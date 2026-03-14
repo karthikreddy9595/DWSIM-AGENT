@@ -1,0 +1,96 @@
+# DWSIM Simulation Agent Configuration
+
+app:
+  name: "DWSIM Simulation Agent"
+  version: "0.1.0"
+  debug: true
+  log_level: "INFO"
+
+server:
+  host: "0.0.0.0"
+  port: 8000
+  cors_origins:
+    - "http://localhost:3000"
+    - "http://127.0.0.1:3000"
+
+# LLM Provider Configuration
+llm:
+  # Active provider: claude, openai, or ollama
+  provider: "claude"
+
+  providers:
+    claude:
+      api_key: "${ANTHROPIC_API_KEY}"
+      model: "claude-sonnet-4-20250514"
+      max_tokens: 4096
+      temperature: 0.7
+
+    openai:
+      api_key: "${OPENAI_API_KEY}"
+      model: "gpt-4o-mini"
+      max_tokens: 4096
+      temperature: 0.7
+
+    ollama:
+      base_url: "http://localhost:11434"
+      model: "llama3:70b"
+      max_tokens: 4096
+      temperature: 0.7
+
+# Embedding Configuration
+embeddings:
+  # Provider: openai or ollama
+  provider: "openai"
+
+  providers:
+    openai:
+      api_key: "${OPENAI_API_KEY}"
+      model: "text-embedding-3-small"
+
+    ollama:
+      base_url: "http://localhost:11434"
+      model: "nomic-embed-text"
+      dimension: 768
+
+# Qdrant Vector Database
+qdrant:
+  host: "${QDRANT_HOST:localhost}"
+  port: 6333
+  collection_name: "dwsim_docs"
+
+# SQLite Database
+database:
+  path: "./data/dwsim_agent.db"
+
+# DWSIM Configuration
+dwsim:
+  path: "${DWSIM_PATH:D:\\Program Files\\DWSIM}"
+  default_timeout: 120
+  max_concurrent: 4
+
+# File Storage
+storage:
+  upload_dir: "./data/uploads"
+  export_dir: "./data/exports"
+  max_file_size_mb: 100
+  allowed_extensions:
+    - ".dwxmz"
+    - ".dwxml"
+    - ".dwsim"
+
+# RAG Configuration
+rag:
+  chunk_size: 512
+  chunk_overlap: 50
+  chunk_strategy: "sentence"
+  default_top_k: 5
+
+# Agent Configuration
+agent:
+  max_tool_iterations: 10
+  include_rag_context: true
+
+# Session Management
+sessions:
+  max_history_messages: 50
+  session_timeout_hours: 24

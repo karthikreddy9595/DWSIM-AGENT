@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(uv --version:*)",
+      "Bash(uv sync:*)",
+      "Bash(npm install)",
+      "Bash(npm view:*)",
+      "Bash(uv run python:*)",
+      "Bash(curl:*)",
+      "Bash(dir:*)",
+      "Bash(findstr:*)",
+      "WebSearch",
+      "WebFetch(domain:gist.github.com)",
+      "WebFetch(domain:dwsim.org)",
+      "WebFetch(domain:gist.githubusercontent.com)",
+      "Bash(pip show:*)",
+      "Bash(where:*)"
+    ]
+  }
+}

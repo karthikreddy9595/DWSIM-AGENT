@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "dwsim": {
+      "command": "uv",
+      "args": ["run", "--directory", "D:\\Repositories\\dwsim-agent\\backend", "python", "-m", "app.mcp.mcp_server"],
+      "env": {
+        "PYTHONPATH": "D:\\Repositories\\DWSIM"
+      }
+    }
+  }
+}
